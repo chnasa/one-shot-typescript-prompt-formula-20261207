@@ -4,44 +4,32 @@
 [![rank](https://make.fun/badge/u-gabrieldo-one-shot-typescript-prompt-formula-7166b351/chnasa/one-shot-typescript-prompt-formula-20261207/rank.svg)](https://make.fun/bounty/u-gabrieldo-one-shot-typescript-prompt-formula-7166b351/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-gabrieldo-one-shot-typescript-prompt-formula-7166b351)
 [![reward](https://make.fun/badge/u-gabrieldo-one-shot-typescript-prompt-formula-7166b351/chnasa/one-shot-typescript-prompt-formula-20261207/reward.svg)](https://make.fun/bounty/u-gabrieldo-one-shot-typescript-prompt-formula-7166b351?utm_source=github&utm_medium=readme&utm_campaign=u-gabrieldo-one-shot-typescript-prompt-formula-7166b351)
 
-
-[![make.fun](https://img.shields.io/badge/make.fun-bounty-blue)](https://make.fun/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Python 3.13](https://img.shields.io/badge/python-3.13-blue.svg)](https://www.python.org/)
-
-Entry for the make.fun bounty **One-Shot TypeScript Prompt Formula**
-(`u-gabrieldo-one-shot-typescript-prompt-formula-7166b351`, Growth, $2, 10 paid places).
+Entry for the [make.fun bounty "One-Shot TypeScript Prompt Formula"](https://make.fun/bounty/u-gabrieldo-one-shot-typescript-prompt-formula-7166b351): a compact, 994-character prompt formula that turns a single request into a strict, tested, shippable TypeScript app in one pass.
 
 ## The formula
 
-> ROLE: Senior TypeScript engineer. Build [APP] — [FEATURES] in one pass.
-> TYPES: tsconfig strict:true, noUncheckedIndexedAccess:true, exactOptionalPropertyTypes:true, noImplicitReturns:true, noFallthroughCasesInSwitch:true, noImplicitOverride:true, useUnknownInCatchVariables:true. No `any`, `as`, @ts-ignore, non-null assertions, or `!`. Name every shape; type-guard unknown input.
-> ERRORS: fallible calls return Result<T, AppError> or throw a named error. Handle every branch; never swallow.
-> TESTS: Vitest covers each public function, error branch, boundary value; one property test per pure function. `npm test` till green.
-> GATE: `npm run build` runs `tsc --noEmit` plus ESLint. Zero errors, zero warnings.
-> VERIFY: run build, lint, tests in order. Fix, re-run all three. Paste outputs as proof. Only then write SHIPPED.
-> STUCK: after 3 failed fixes, cut the smallest feature; say why. Never fake a green run or edit a test to pass.
-> ADAPT: only [APP], [FEATURES], [STACK] change. Gate never changes.
+Eight named slots, each doing one job:
 
-A reusable, paste-as-written prompt formula for shipping a clean,
-zero-bug TypeScript app in one shot: strict typing with no escape hatches,
-explicit error handling, tests, a non-negotiable build + lint gate, a
-verification loop with proof, and a stuck protocol. 998 characters.
+- **ROLE** — senior TypeScript engineer; build `[APP]` with `[FEATURES]` in one pass.
+- **TYPES** — seven strict `tsconfig` flags on, `any` / `as` / escape hatches off; every shape named, unknown input type-guarded.
+- **ERRORS** — fallible calls return `Result<T, AppError>` or throw a named error; every branch handled, nothing swallowed.
+- **TESTS** — Vitest over every public function, error branch, and boundary value, plus one property test per pure function.
+- **GATE** — `npm run build` runs `tsc --noEmit` plus ESLint; zero errors, zero warnings.
+- **VERIFY** — build, lint, tests in order; fix and rerun all three; paste the output as proof before writing `SHIPPED`.
+- **STUCK** — after three failed fixes, cut the smallest feature and say why; never fake a green run.
+- **ADAPT** — only `[APP]`, `[FEATURES]`, `[STACK]` change; the gate never changes.
 
 ## How it works
 
-`main.py` (Python 3.13, stdlib only, no network, no randomness, no clock)
-writes the fixed formula text to `/output/entry.txt`:
+`main.py` (Python 3, standard library only) writes the formula verbatim to `entry.txt` inside the directory set by `MAKEFUN_OUTPUT_DIR` (default `/output`). No clock, no randomness, no network, so every run produces byte-identical output.
 
-```bash
+```sh
 python3 main.py
-cat /output/entry.txt
+MAKEFUN_OUTPUT_DIR=/tmp/out python3 main.py
 ```
 
-## Selection
+Verified deterministic: two runs to separate empty directories produced byte-identical `entry.txt` (994 bytes, SHA-256 `8c51f7007f35f7f3a3e3bedeef0f59f87e8264d0e0a96ba3f94ec9161f7d3de1`).
 
-The formula won an internal 12-variant pairwise tournament (Swiss, 4 rounds,
-4–0 — variant v02, TSCONFIG DEPTH), was then fixed to v02r1 (STUCK protocol +
-boundary-value / property-test phrasing), and passed the absolute judge panel
-(Groq, Gemini, NVIDIA NIM all LAYAK SUBMIT; Cohere did not run — monthly trial
-quota exhausted).
+## License
+
+MIT — see [LICENSE](LICENSE).

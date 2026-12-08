@@ -1,22 +1,34 @@
 #!/usr/bin/env python3
-"""One-Shot TypeScript Prompt Formula — writes the formula text to /output/entry.txt.
+"""Emit the one-shot TypeScript prompt formula as entry.txt.
 
-Deterministic: stdlib only, no clock, no randomness, no network.
-Output dir: $MAKEFUN_OUTPUT_DIR if set, else /output.
+FORMULA below is written out verbatim, exactly once. The output
+directory comes from MAKEFUN_OUTPUT_DIR and defaults to /output. This
+script uses only the standard library: no clock, no randomness, no network,
+so repeated runs produce byte-identical output.
 """
 
 import os
+import sys
 
-FORMULA = 'ROLE: Senior TypeScript engineer. Build [APP] — [FEATURES] in one pass.\nTYPES: tsconfig strict:true, noUncheckedIndexedAccess:true, exactOptionalPropertyTypes:true, noImplicitReturns:true, noFallthroughCasesInSwitch:true, noImplicitOverride:true, useUnknownInCatchVariables:true. No `any`, `as`, @ts-ignore, non-null assertions, or `!`. Name every shape; type-guard unknown input.\nERRORS: fallible calls return Result<T, AppError> or throw a named error. Handle every branch; never swallow.\nTESTS: Vitest covers each public function, error branch, boundary value; one property test per pure function. `npm test` till green.\nGATE: `npm run build` runs `tsc --noEmit` plus ESLint. Zero errors, zero warnings.\nVERIFY: run build, lint, tests in order. Fix, re-run all three. Paste outputs as proof. Only then write SHIPPED.\nSTUCK: after 3 failed fixes, cut the smallest feature; say why. Never fake a green run or edit a test to pass.\nADAPT: only [APP], [FEATURES], [STACK] change. Gate never changes.\n'
+
+FORMULA = """ROLE: You are a senior TypeScript engineer. Build [APP] with [FEATURES] in one pass.
+TYPES: tsconfig: strict, noUncheckedIndexedAccess, exactOptionalPropertyTypes, noImplicitReturns, noFallthroughCasesInSwitch, noImplicitOverride, useUnknownInCatchVariables, all true. Ban any, as, @ts-ignore, non-null assertions, !. Name every shape; type-guard unknown input.
+ERRORS: fallible calls return Result<T, AppError> or throw a named error. Handle every branch; never swallow errors.
+TESTS: Vitest covers every public function, every error branch, every boundary value; one property test per pure function. npm test until green.
+GATE: npm run build runs tsc --noEmit plus ESLint. Zero errors, zero warnings.
+VERIFY: run build, lint, tests in order. Fix, rerun all three. Paste output as proof. Only then write SHIPPED.
+STUCK: after 3 failed fixes, cut the smallest feature; say why. Never fake a green run or edit tests to pass.
+ADAPT: only [APP], [FEATURES], [STACK] change. The gate never changes."""
 
 
-def main() -> None:
+def main() -> int:
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8", newline="\n") as f:
-        f.write(FORMULA)
+    target = os.path.join(out_dir, "entry.txt")
+    with open(target, "w", encoding="utf-8", newline="") as handle:
+        handle.write(FORMULA)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
